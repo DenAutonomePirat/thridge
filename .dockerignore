@@ -1,0 +1,7 @@
+.env
+.env.*
+.git
+bridge-state.json
+bridge-state.json.tmp
+thridge
+theta-slack-bridge

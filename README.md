@@ -46,3 +46,24 @@ be kept between restarts.
 Messages are marked with their source to prevent crossposting loops. This is a
 simple text bridge: attachments, reactions, edits, and threaded replies are
 not mirrored.
+
+## Run with Docker Compose
+
+Copy the example environment file and replace the placeholder values with your
+tokens and Theta group slug:
+
+```sh
+cp .env.example .env
+```
+
+Build the image and start the bridge:
+
+```sh
+docker compose up --build -d
+docker compose logs -f thridge
+```
+
+Compose builds `thridge:local` from the included Dockerfile, pulling its base
+images if needed. Bridge state is kept in the named `thride-state` volume
+across container restarts. Stop the service with `docker compose down`.
+The real `.env` file is ignored by Git; do not commit it.

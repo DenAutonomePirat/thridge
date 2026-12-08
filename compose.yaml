@@ -1,0 +1,17 @@
+services:
+  thridge:
+    image: thridge:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      STATE_FILE: /var/lib/thridge/bridge-state.json
+    volumes:
+      - thridge-state:/var/lib/thridge
+    init: true
+    restart: unless-stopped
+
+volumes:
+  thridge-state:

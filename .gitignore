@@ -1,2 +1,5 @@
 bridge-state.json
 bridge-state.json.tmp
+.env
+thridge
+theta-slack-bridge
